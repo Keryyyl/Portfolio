@@ -197,9 +197,11 @@ function FeaturedCard({ p }: { p: Project }) {
       <DemoSlot />
       <ZinxDiagram />
       <div className="stack-line">{p.stack.join(' · ')}</div>
-      <a href={p.link} target="_blank" rel="noreferrer">
-        {t.projects.open} →
-      </a>
+      {p.link && (
+        <a href={p.link} target="_blank" rel="noreferrer">
+          {t.projects.open} →
+        </a>
+      )}
     </article>
   )
 }

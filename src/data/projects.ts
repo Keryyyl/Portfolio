@@ -1,5 +1,5 @@
 /** Projekty na stronie. Każdy ma opis PL i EN w polu `text`. Nowy projekt = nowy wpis tutaj.
- *  Linki do aplikacji ZINX prowadzą do podfolderów repozytorium. */
+ *  Każda aplikacja ZINX ma własne repozytorium na GitHubie. */
 import type { Lang } from '../i18n'
 
 export type Tag = 'AI' | 'Backend' | 'Frontend'
@@ -9,7 +9,8 @@ export type Project = {
   title: string
   tags: Tag[]
   stack: string[]
-  link: string
+  /** brak = karta bez przycisku „Otwórz” */
+  link?: string
   /** wyróżniony na pełną szerokość */
   featured?: boolean
   /** core = moduły ekosystemu ZINX, lab = inne projekty i eksperymenty */
@@ -19,7 +20,7 @@ export type Project = {
   text: Record<Lang, { summary: string; highlights: string[] }>
 }
 
-const ZINX = 'https://github.com/Keryyyl/ZINX'
+const GITHUB = 'https://github.com/Keryyyl'
 
 export const projects: Project[] = [
   {
@@ -27,7 +28,6 @@ export const projects: Project[] = [
     title: 'ZINX',
     tags: ['AI', 'Backend', 'Frontend'],
     stack: ['Tauri 2', 'Rust', 'React', 'TypeScript', 'SQLite', 'Ollama', 'whisper.cpp'],
-    link: ZINX,
     featured: true,
     group: 'core',
     text: {
@@ -56,7 +56,7 @@ export const projects: Project[] = [
     title: 'Klaudiusz',
     tags: ['AI', 'Backend'],
     stack: ['Tauri 2', 'Rust', 'Ollama', 'whisper.cpp'],
-    link: `${ZINX}/tree/main/Klaudiusz`,
+    link: `${GITHUB}/Klaudiusz`,
     group: 'core',
     preview: false,
     text: {
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     title: 'PFMX',
     tags: ['Backend', 'Frontend', 'AI'],
     stack: ['Tauri 2', 'Rust', 'React', 'SQLite'],
-    link: `${ZINX}/tree/main/PFMX`,
+    link: `${GITHUB}/PFMX`,
     group: 'core',
     text: {
       pl: {
@@ -97,7 +97,7 @@ export const projects: Project[] = [
     title: 'ZIM',
     tags: ['Backend', 'Frontend', 'AI'],
     stack: ['Tauri 2', 'Rust', 'React', 'SQLite'],
-    link: `${ZINX}/tree/main/ZIM`,
+    link: `${GITHUB}/ZIM`,
     group: 'core',
     text: {
       pl: {
@@ -117,7 +117,7 @@ export const projects: Project[] = [
     title: 'CTHX',
     tags: ['Frontend', 'Backend'],
     stack: ['Tauri 2', 'Rust', 'React', 'SQLite'],
-    link: `${ZINX}/tree/main/CTHX`,
+    link: `${GITHUB}/CTHX`,
     group: 'core',
     text: {
       pl: {
@@ -135,7 +135,7 @@ export const projects: Project[] = [
     title: 'EINPX',
     tags: ['Frontend', 'Backend'],
     stack: ['Tauri 2', 'Rust', 'React', 'SQLite'],
-    link: `${ZINX}/tree/main/EINPX`,
+    link: `${GITHUB}/EINPX`,
     group: 'core',
     text: {
       pl: {
