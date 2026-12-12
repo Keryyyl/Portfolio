@@ -61,7 +61,6 @@ export const projects: Project[] = [
     stack: ['Tauri 2', 'Rust', 'Ollama', 'whisper.cpp'],
     link: `${GITHUB}/Klaudiusz`,
     group: 'core',
-    preview: false,
     text: {
       pl: {
         summary:

@@ -253,6 +253,23 @@ function PreviewModal({ p, onClose }: { p: Project; onClose: () => void }) {
   )
 }
 
+/** Miniatura podglądu w wierszu; bez pliku po prostu znika (bez zepsutej ikony). */
+function PreviewThumb({ id }: { id: string }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) return null
+  return (
+    <img
+      className="pj-thumb"
+      src={`/previews/${id}.png`}
+      alt=""
+      width={96}
+      height={60}
+      loading="lazy"
+      onError={() => setFailed(true)}
+    />
+  )
+}
+
 /** Jeden projekt jako podłużny wiersz: po kliknięciu rozwija szczegóły. */
 function ProjectRow({ p, featured = false }: { p: Project; featured?: boolean }) {
   const { lang, t } = useLang()
@@ -264,7 +281,7 @@ function ProjectRow({ p, featured = false }: { p: Project; featured?: boolean })
     <article className={`pj ${featured ? 'featured' : ''} ${open ? 'open' : ''}`}>
       <button type="button" className="pj-head" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(!open)}>
         <ModuleIcon id={p.id} title={p.title} />
-        {p.preview !== false && <img className="pj-thumb" src={`/previews/${p.id}.png`} alt="" width={96} height={60} loading="lazy" />}
+        {p.preview !== false && <PreviewThumb id={p.id} />}
         <span className="pj-main">
           {featured && <span className="pj-eyebrow">{t.projects.featuredLabel}</span>}
           <strong>{p.title}</strong>
