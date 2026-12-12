@@ -11,8 +11,10 @@ export type Project = {
   stack: string[]
   /** brak = karta bez przycisku „Otwórz” */
   link?: string
-  /** wyróżniony na pełną szerokość */
+  /** wyróżniony na górze listy */
   featured?: boolean
+  /** schemat architektury w rozwiniętym wierszu */
+  diagram?: boolean
   /** core = moduły ekosystemu ZINX, lab = inne projekty i eksperymenty */
   group: 'core' | 'lab'
   /** false = bez przycisku podglądu (np. aplikacja w pasku menu) */
@@ -29,6 +31,7 @@ export const projects: Project[] = [
     tags: ['AI', 'Backend', 'Frontend'],
     stack: ['Tauri 2', 'Rust', 'React', 'TypeScript', 'SQLite', 'Ollama', 'whisper.cpp'],
     featured: true,
+    diagram: true,
     group: 'core',
     text: {
       pl: {

@@ -38,11 +38,6 @@ export const copy = {
       close: 'Zamknij',
       drop: (id: string) => `Dodaj zrzut ekranu: public/previews/${id}.png`,
     },
-    demo: {
-      label: 'Demo: Klaudiusz steruje EINPX na żywo',
-      placeholder: '[Demo Video: Klaudiusz Voice Orchestration & EINPX Live Dashboard]',
-      hint: 'Nagranie: zapis ekranu w pętli, plik demo.webm lub demo.gif',
-    },
     zinx: {
       title: 'Jak to się łączy',
       caption: 'Każda aplikacja ma własną bazę SQLite. Dashboard i asystent czytają dane innych, ale nie zapisują w nich bez potwierdzenia.',
@@ -131,11 +126,6 @@ export const copy = {
       button: 'Preview',
       close: 'Close',
       drop: (id: string) => `Drop screenshot into public/previews/${id}.png`,
-    },
-    demo: {
-      label: 'Demo: Klaudiusz controls EINPX live',
-      placeholder: '[Demo Video: Klaudiusz Voice Orchestration & EINPX Live Dashboard]',
-      hint: 'Recording: looped screen capture, demo.webm or demo.gif',
     },
     zinx: {
       title: 'How it fits together',

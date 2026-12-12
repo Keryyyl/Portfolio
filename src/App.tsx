@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type MouseEvent as ReactMouseEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { useForm, ValidationError } from '@formspree/react'
 import { LangProvider, useLang, type Lang } from './i18n'
 import { projects, type Project, type Tag } from './data/projects'
@@ -110,17 +110,8 @@ function RuntimeCard() {
 
 function Hero() {
   const { t } = useLang()
-  const ref = useRef<HTMLElement>(null)
-  // reflektor: pozycja kursora zapisywana w zmiennych CSS sekcji
-  const onMove = (e: ReactMouseEvent<HTMLElement>) => {
-    const el = ref.current
-    if (!el) return
-    const r = el.getBoundingClientRect()
-    el.style.setProperty('--mouse-x', `${e.clientX - r.left}px`)
-    el.style.setProperty('--mouse-y', `${e.clientY - r.top}px`)
-  }
   return (
-    <section className="hero" ref={ref} onMouseMove={onMove}>
+    <section className="hero">
       <div className="hero-grid">
         <div className="hero-main">
           <p className="status">
@@ -191,68 +182,6 @@ function ZinxDiagram() {
   )
 }
 
-/** Miejsce na nagranie: podmień plik public/media/demo.webm (lub demo.mp4), a placeholder zniknie sam. */
-function DemoSlot() {
-  const { t } = useLang()
-  const [missing, setMissing] = useState(false)
-  return (
-    <figure className="demo" aria-label={t.demo.label}>
-      {!missing ? (
-        <video
-          src="/media/demo.webm"
-          autoPlay
-          loop
-          muted
-          playsInline
-          onError={() => setMissing(true)}
-        />
-      ) : (
-        <div className="demo-placeholder">
-          <span className="play" aria-hidden>▶</span>
-          <span className="demo-text">{t.demo.placeholder}</span>
-          <span className="demo-hint">{t.demo.hint}</span>
-        </div>
-      )}
-      <figcaption>{t.demo.label}</figcaption>
-    </figure>
-  )
-}
-
-function FeaturedCard({ p }: { p: Project }) {
-  const { lang, t } = useLang()
-  const text = p.text[lang]
-  return (
-    <article className="card featured">
-      <div className="card-head">
-        <div>
-          <span className="eyebrow">{t.projects.featuredLabel}</span>
-          <span className="badge">{t.projects.badge}</span>
-          <h3>{p.title}</h3>
-        </div>
-        <div className="tags">
-          {p.tags.map((x) => (
-            <span key={x}>{x}</span>
-          ))}
-        </div>
-      </div>
-      <p>{text.summary}</p>
-      <ul>
-        {text.highlights.map((h) => (
-          <li key={h}>{h}</li>
-        ))}
-      </ul>
-      <DemoSlot />
-      <ZinxDiagram />
-      <div className="stack-line">{p.stack.join(' · ')}</div>
-      {p.link && (
-        <a href={p.link} target="_blank" rel="noreferrer">
-          {t.projects.open} →
-        </a>
-      )}
-    </article>
-  )
-}
-
 /** Ikona modułu: public/icons/<id>.png, a bez pliku prosty znak SVG. */
 function ModuleIcon({ id, title }: { id: string; title: string }) {
   const [failed, setFailed] = useState(false)
@@ -268,18 +197,6 @@ function ModuleIcon({ id, title }: { id: string; title: string }) {
         </svg>
       )}
     </span>
-  )
-}
-
-function TagPills({ tags }: { tags: Tag[] }) {
-  return (
-    <div className="tags">
-      {tags.map((x) => (
-        <span key={x} className={x === 'AI' ? 'tag-ai' : ''}>
-          {x}
-        </span>
-      ))}
-    </div>
   )
 }
 
@@ -328,57 +245,53 @@ function PreviewModal({ p, onClose }: { p: Project; onClose: () => void }) {
   )
 }
 
-function Card({ p }: { p: Project }) {
+/** Jeden projekt jako podłużny wiersz: po kliknięciu rozwija szczegóły. */
+function ProjectRow({ p, featured = false }: { p: Project; featured?: boolean }) {
   const { lang, t } = useLang()
+  const text = p.text[lang]
+  const [open, setOpen] = useState(false)
   const [preview, setPreview] = useState(false)
-  const text = p.text[lang]
+  const bodyId = `pj-${p.id}`
   return (
-    <article className="card">
-      <div className="card-title">
+    <article className={`pj ${featured ? 'featured' : ''} ${open ? 'open' : ''}`}>
+      <button type="button" className="pj-head" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(!open)}>
         <ModuleIcon id={p.id} title={p.title} />
-        <h3>{p.title}</h3>
-      </div>
-      <TagPills tags={p.tags} />
-      <p>{text.summary}</p>
-      <ul>
-        {text.highlights.map((h) => (
-          <li key={h}>{h}</li>
-        ))}
-      </ul>
-      <div className="stack-line">{p.stack.join(' · ')}</div>
-      <div className="card-foot">
-        <a href={p.link} target="_blank" rel="noreferrer">
-          {t.projects.open} →
-        </a>
-        {p.preview !== false && (
-          <button className="ghost" onClick={() => setPreview(true)}>
-            <span aria-hidden>◫</span> {t.preview.button}
-          </button>
-        )}
-      </div>
-      {preview && <PreviewModal p={p} onClose={() => setPreview(false)} />}
-    </article>
-  )
-}
-
-/** Infinity Wordle: pełna szerokość, w jednym wierszu. */
-function LabRow({ p }: { p: Project }) {
-  const { lang, t } = useLang()
-  const text = p.text[lang]
-  return (
-    <article className="lab-row">
-      <div className="lab-main">
-        <div className="card-title">
-          <h3>{p.title}</h3>
-          <TagPills tags={p.tags} />
-        </div>
+        <span className="pj-main">
+          {featured && <span className="pj-eyebrow">{t.projects.featuredLabel}</span>}
+          <strong>{p.title}</strong>
+          <span className="pj-summary">{text.summary}</span>
+        </span>
+        <span className="pj-tags">
+          {p.tags.map((x) => (
+            <span key={x} className={`tags-chip ${x === 'AI' ? 'tag-ai' : ''}`}>
+              {x}
+            </span>
+          ))}
+        </span>
+        <span className="pj-chevron" aria-hidden>⌄</span>
+      </button>
+      <div id={bodyId} className="pj-body" hidden={!open}>
         <p>{text.summary}</p>
-      </div>
-      <div className="lab-side">
+        <ul>
+          {text.highlights.map((h) => (
+            <li key={h}>{h}</li>
+          ))}
+        </ul>
+        {p.diagram && <ZinxDiagram />}
         <div className="stack-line">{p.stack.join(' · ')}</div>
-        <a href={p.link} target="_blank" rel="noreferrer">
-          {t.projects.open} →
-        </a>
+        <div className="pj-actions">
+          {p.link && (
+            <a href={p.link} target="_blank" rel="noreferrer">
+              {t.projects.open} →
+            </a>
+          )}
+          {p.preview !== false && (
+            <button className="ghost" onClick={() => setPreview(true)}>
+              <span aria-hidden>◫</span> {t.preview.button}
+            </button>
+          )}
+        </div>
+        {preview && <PreviewModal p={p} onClose={() => setPreview(false)} />}
       </div>
     </article>
   )
@@ -395,9 +308,11 @@ function Projects() {
   return (
     <section id="projekty" className="section">
       <h2>{t.projects.title}</h2>
-      {featured.map((p) => (
-        <FeaturedCard key={p.id} p={p} />
-      ))}
+      <div className="pj-list">
+        {featured.map((p) => (
+          <ProjectRow key={p.id} p={p} featured />
+        ))}
+      </div>
 
       <h3 className="subhead">{t.projects.coreTitle}</h3>
       <div className="filters" role="group" aria-label="Filtr">
@@ -407,20 +322,20 @@ function Projects() {
           </button>
         ))}
       </div>
-      <div className="grid-scroll">
-        <div className="grid">
-          {shown.map((p) => (
-            <Card key={p.id} p={p} />
-          ))}
-        </div>
+      <div className="pj-list">
+        {shown.map((p) => (
+          <ProjectRow key={p.id} p={p} />
+        ))}
       </div>
 
       {lab.length > 0 && (
         <>
           <h3 className="subhead">{t.projects.labTitle}</h3>
-          {lab.map((p) => (
-            <LabRow key={p.id} p={p} />
-          ))}
+          <div className="pj-list">
+            {lab.map((p) => (
+              <ProjectRow key={p.id} p={p} />
+            ))}
+          </div>
         </>
       )}
     </section>
@@ -603,26 +518,47 @@ function Footer() {
   )
 }
 
-/** Tło w kropki (jak w listach CTHX). Kropki przesuwają się wolniej niż treść: efekt paralaksy przy przewijaniu. */
+/** Tło całej strony: kropki (kropki przesuwają się wolniej niż treść przy przewijaniu)
+ *  oraz reflektor podążający za kursorem. Pozycja zapisywana w zmiennych CSS na <html>. */
 function BackgroundDots() {
   useEffect(() => {
     const root = document.documentElement
-    let frame = 0
-    const update = () => {
-      frame = 0
+    let scrollFrame = 0
+    let mouseFrame = 0
+    let mouse = { x: window.innerWidth / 2, y: window.innerHeight * 0.3 }
+    const updateScroll = () => {
+      scrollFrame = 0
       root.style.setProperty('--scroll-y', String(window.scrollY))
     }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
+    const updateMouse = () => {
+      mouseFrame = 0
+      root.style.setProperty('--mouse-x', `${mouse.x}px`)
+      root.style.setProperty('--mouse-y', `${mouse.y}px`)
     }
-    update()
+    const onScroll = () => {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll)
+    }
+    const onMove = (e: MouseEvent) => {
+      mouse = { x: e.clientX, y: e.clientY }
+      if (!mouseFrame) mouseFrame = requestAnimationFrame(updateMouse)
+    }
+    updateScroll()
+    updateMouse()
     window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('mousemove', onMove, { passive: true })
     return () => {
       window.removeEventListener('scroll', onScroll)
-      if (frame) cancelAnimationFrame(frame)
+      window.removeEventListener('mousemove', onMove)
+      if (scrollFrame) cancelAnimationFrame(scrollFrame)
+      if (mouseFrame) cancelAnimationFrame(mouseFrame)
     }
   }, [])
-  return <div className="bg-dots" aria-hidden />
+  return (
+    <>
+      <div className="bg-dots" aria-hidden />
+      <div className="bg-spot" aria-hidden />
+    </>
+  )
 }
 
 export default function App() {
