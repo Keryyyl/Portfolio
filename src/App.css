@@ -235,7 +235,13 @@ button.ghost:hover { color: var(--text); border-color: var(--accent-line); }
 }
 .hero-shot-bar { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
 .hero-shot-bar span { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
-.hero-shot img { display: block; width: 100%; height: auto; }
+.hero-shot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
+.hero-shot-cell { position: relative; background: var(--surface-2); min-width: 0; }
+.hero-shot-cell img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.hero-shot-label {
+  position: absolute; left: 10px; bottom: 10px; font-size: 12px; padding: 3px 9px; border-radius: 6px;
+  background: color-mix(in srgb, var(--bg) 85%, transparent); color: var(--text-2); border: 1px solid var(--line-strong);
+}
 
 /* miniatura w wierszu projektu */
 .pj-thumb {

@@ -108,6 +108,9 @@ function RuntimeCard() {
   )
 }
 
+/** Cztery główne aplikacje ZINX pokazane pod hero (kolejność jak w tabeli). */
+const HERO_APPS = ['zim', 'cthx', 'pfmx', 'einpx'] as const
+
 function Hero() {
   const { t } = useLang()
   return (
@@ -150,7 +153,17 @@ function Hero() {
           <span />
           <span />
         </div>
-        <img src="/previews/cthx.png" alt="Podgląd CTHX: kalendarz i lista zadań (dane przykładowe)" width={1600} height={1063} />
+        <div className="hero-shot-grid">
+          {HERO_APPS.map((id) => {
+            const title = projects.find((p) => p.id === id)?.title ?? id
+            return (
+              <div className="hero-shot-cell" key={id}>
+                <img src={`/previews/${id}.png`} alt={`Podgląd ${title} (dane przykładowe)`} width={1600} height={1063} />
+                <span className="hero-shot-label">{title}</span>
+              </div>
+            )
+          })}
+        </div>
       </figure>
     </section>
   )
