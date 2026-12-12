@@ -550,6 +550,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <span>{t.contact.copyright}</span>
+      <a href="mailto:karol.idzkowski06@gmail.com">karol.idzkowski06@gmail.com</a>
       <button className="ghost" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
         {t.contact.back}
       </button>
