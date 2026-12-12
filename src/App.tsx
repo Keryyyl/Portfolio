@@ -144,6 +144,14 @@ function Hero() {
         </div>
         <RuntimeCard />
       </div>
+      <figure className="hero-shot">
+        <div className="hero-shot-bar" aria-hidden>
+          <span />
+          <span />
+          <span />
+        </div>
+        <img src="/previews/cthx.png" alt="Podgląd CTHX: kalendarz i lista zadań (dane przykładowe)" width={1600} height={1063} />
+      </figure>
     </section>
   )
 }
@@ -256,6 +264,7 @@ function ProjectRow({ p, featured = false }: { p: Project; featured?: boolean })
     <article className={`pj ${featured ? 'featured' : ''} ${open ? 'open' : ''}`}>
       <button type="button" className="pj-head" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(!open)}>
         <ModuleIcon id={p.id} title={p.title} />
+        {p.preview !== false && <img className="pj-thumb" src={`/previews/${p.id}.png`} alt="" width={96} height={60} loading="lazy" />}
         <span className="pj-main">
           {featured && <span className="pj-eyebrow">{t.projects.featuredLabel}</span>}
           <strong>{p.title}</strong>

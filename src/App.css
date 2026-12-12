@@ -234,6 +234,21 @@ button.ghost:hover { color: var(--text); border-color: var(--accent-line); }
 .arrows.up span::before { content: '↑'; }
 .arrows.up span { flex: none; }
 
+/* ===== okno z prawdziwym zrzutem w hero ===== */
+.hero-shot {
+  margin: 56px 0 0; border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden;
+  background: var(--surface); box-shadow: 0 30px 80px -40px var(--glow);
+}
+.hero-shot-bar { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.hero-shot-bar span { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
+.hero-shot img { display: block; width: 100%; height: auto; }
+
+/* miniatura w wierszu projektu */
+.pj-thumb {
+  width: 96px; height: 60px; flex-shrink: 0; object-fit: cover; object-position: top;
+  border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2);
+}
+
 /* ===== projekty: lista rozwijanych wierszy ===== */
 .tags-chip {
   font-size: 12px; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line-strong); color: var(--muted);
@@ -268,7 +283,7 @@ button.ghost:hover { color: var(--text); border-color: var(--accent-line); }
 .pj-actions a { color: var(--accent-text); text-decoration: none; font-size: 14px; font-weight: 500; }
 .pj-actions a:hover { text-decoration: underline; }
 @media (max-width: 760px) {
-  .pj-summary, .pj-tags { display: none; }
+  .pj-summary, .pj-tags, .pj-thumb { display: none; }
 }
 
 /* ===== doświadczenie: oś czasu ===== */
