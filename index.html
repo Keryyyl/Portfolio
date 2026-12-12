@@ -6,6 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Karol Idźkowski · Portfolio</title>
     <meta name="description" content="Karol Idźkowski: aplikacje z AI działające lokalnie. Projekty, stack i CV." />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // motyw ustawiany przed pierwszym renderem (bez migotania): zapisany wybór, a bez niego ustawienie systemu
+      try {
+        var saved = localStorage.getItem('portfolio.theme');
+        var theme = saved === 'light' || saved === 'dark' ? saved : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

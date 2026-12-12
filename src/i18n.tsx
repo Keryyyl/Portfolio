@@ -81,7 +81,6 @@ export const copy = {
       sending: 'Wysyłanie…',
       sent: 'Dziękuję, wiadomość wysłana.',
       error: 'Nie udało się wysłać. Spróbuj ponownie albo napisz przez GitHub.',
-      notConfigured: 'Formularz nie jest jeszcze podłączony. Ustaw VITE_CONTACT_ENDPOINT.',
       errors: {
         name: 'Podaj imię.',
         email: 'Podaj poprawny adres e-mail.',
@@ -97,6 +96,7 @@ export const copy = {
       copyright: '© 2026 Karol Idźkowski · React & TypeScript',
     },
     footer: 'Karol Idźkowski',
+    theme: { toLight: 'Przełącz na jasny motyw', toDark: 'Przełącz na ciemny motyw' },
   },
   en: {
     nav: { projects: 'Projects', experience: 'Experience', stack: 'Stack', contact: 'Get in touch' },
@@ -175,7 +175,6 @@ export const copy = {
       sending: 'Sending…',
       sent: 'Thanks, your message was sent.',
       error: 'Sending failed. Try again or write to me on GitHub.',
-      notConfigured: 'The form is not connected yet. Set VITE_CONTACT_ENDPOINT.',
       errors: {
         name: 'Enter your name.',
         email: 'Enter a valid email address.',
@@ -191,6 +190,7 @@ export const copy = {
       copyright: '© 2026 Karol Idźkowski · React & TypeScript',
     },
     footer: 'Karol Idźkowski',
+    theme: { toLight: 'Switch to light theme', toDark: 'Switch to dark theme' },
   },
 } as const
 
