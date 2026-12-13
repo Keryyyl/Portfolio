@@ -256,6 +256,7 @@ function PreviewModal({ p, onClose }: { p: Project; onClose: () => void }) {
             </div>
           )}
         </div>
+        {p.sample && <p className="shot-sample">{t.preview.sample}</p>}
         <ul>
           {text.highlights.map((h) => (
             <li key={h}>{h}</li>
@@ -267,19 +268,23 @@ function PreviewModal({ p, onClose }: { p: Project; onClose: () => void }) {
 }
 
 /** Miniatura podglądu w wierszu; bez pliku po prostu znika (bez zepsutej ikony). */
-function PreviewThumb({ id }: { id: string }) {
+function PreviewThumb({ id, sample = false }: { id: string; sample?: boolean }) {
+  const { t } = useLang()
   const [failed, setFailed] = useState(false)
   if (failed) return null
   return (
-    <img
-      className="pj-thumb"
-      src={`/previews/${id}.png`}
-      alt=""
-      width={96}
-      height={60}
-      loading="lazy"
-      onError={() => setFailed(true)}
-    />
+    <span className="pj-thumb-wrap">
+      <img
+        className="pj-thumb"
+        src={`/previews/${id}.png`}
+        alt=""
+        width={96}
+        height={60}
+        loading="lazy"
+        onError={() => setFailed(true)}
+      />
+      {sample && <span className="pj-thumb-tag">{t.preview.sample}</span>}
+    </span>
   )
 }
 
@@ -294,7 +299,7 @@ function ProjectRow({ p, featured = false }: { p: Project; featured?: boolean })
     <article className={`pj ${featured ? 'featured' : ''} ${open ? 'open' : ''}`}>
       <button type="button" className="pj-head" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(!open)}>
         <ModuleIcon id={p.id} title={p.title} />
-        {p.preview !== false && <PreviewThumb id={p.id} />}
+        {p.preview !== false && <PreviewThumb id={p.id} sample={p.sample} />}
         <span className="pj-main">
           {featured && <span className="pj-eyebrow">{t.projects.featuredLabel}</span>}
           <strong>{p.title}</strong>

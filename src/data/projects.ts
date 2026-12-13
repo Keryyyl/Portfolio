@@ -19,6 +19,8 @@ export type Project = {
   group: 'core' | 'lab'
   /** false = bez przycisku podglądu (np. aplikacja w pasku menu) */
   preview?: boolean
+  /** true = podgląd to grafika z fikcyjnymi danymi, a nie zrzut aplikacji */
+  sample?: boolean
   text: Record<Lang, { summary: string; highlights: string[] }>
 }
 
@@ -32,6 +34,7 @@ export const projects: Project[] = [
     stack: ['Tauri 2', 'Rust', 'React', 'TypeScript', 'SQLite', 'Ollama', 'whisper.cpp'],
     featured: true,
     diagram: true,
+    sample: true,
     group: 'core',
     text: {
       pl: {
@@ -60,6 +63,7 @@ export const projects: Project[] = [
     tags: ['AI', 'Backend'],
     stack: ['Tauri 2', 'Rust', 'Ollama', 'whisper.cpp'],
     link: `${GITHUB}/Klaudiusz`,
+    sample: true,
     group: 'core',
     text: {
       pl: {

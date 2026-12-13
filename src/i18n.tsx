@@ -37,6 +37,7 @@ export const copy = {
       button: 'Podgląd',
       close: 'Zamknij',
       drop: (id: string) => `Dodaj zrzut ekranu: public/previews/${id}.png`,
+      sample: 'dane przykładowe',
     },
     zinx: {
       title: 'Jak to się łączy',
@@ -126,6 +127,7 @@ export const copy = {
       button: 'Preview',
       close: 'Close',
       drop: (id: string) => `Drop screenshot into public/previews/${id}.png`,
+      sample: 'sample data',
     },
     zinx: {
       title: 'How it fits together',
